@@ -279,7 +279,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   opacity: .72; transition: opacity var(--dur-base), transform var(--dur-base) var(--ease-out);
 }
 .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
-.thumb:nth-child(1) img { object-position: 70% 50%; }
 .thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(8, 30, 23, .85)); }
 .thumb:hover { opacity: 1; transform: translateY(-4px); }
 .thumb:hover img { transform: scale(1.08); }
