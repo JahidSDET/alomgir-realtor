@@ -417,6 +417,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .55);
 }
 .area-media { padding-bottom: 8%; aspect-ratio: 1 / .92; min-height: 0; }
+/* Rotating city names inside the gold pin: all stacked in one grid cell so the pill keeps a steady width */
+.pin-cities { display: grid; overflow: hidden; line-height: 1.5; }
+.pin-city {
+  grid-area: 1 / 1; white-space: nowrap;
+  opacity: 0; transform: translateY(115%);
+  transition: transform .6s cubic-bezier(.34, 1.4, .64, 1), opacity .35s ease;
+}
+.pin-city.is-on { opacity: 1; transform: none; }
+.pin-city.is-out {
+  opacity: 0; transform: translateY(-115%);
+  transition: transform .4s cubic-bezier(.55, 0, 1, .45), opacity .3s ease;
+}
+.area-pin .i.pop { animation: pin-pop .6s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes pin-pop { 0% { transform: scale(.55) translateY(4px); } 100% { transform: none; } }
+
 
 /* ---------- Contact ---------- */
 .contact { background: var(--cream); }
@@ -549,5 +564,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .slide.is-active img, .thumb.is-active .bar::after, .phone-ring { animation: none; }
   .thumb.is-active .bar::after { transform: scaleX(1); }
   .strip-track { animation: none; }
+  .pin-city, .pin-city.is-out { transform: none; transition: opacity .4s ease; }
+  .area-pin .i.pop { animation: none; }
   .card, .btn, .card-media img { transition-duration: .01ms; }
 }

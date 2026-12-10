@@ -83,6 +83,30 @@
     }, { threshold: 0.15 }).observe(hero);
   }
 
+  /* ---------- Service area pin: cycle through the cities ---------- */
+  const cityWrap = $('.pin-cities');
+  if (cityWrap) {
+    const cities = $$('.pin-city', cityWrap);
+    const pinIcon = $('.area-pin .i');
+    let current = 0, timer = null;
+    const next = () => {
+      const out = cities[current];
+      current = (current + 1) % cities.length;
+      out.classList.remove('is-on'); out.classList.add('is-out');
+      cities[current].classList.add('is-on');
+      setTimeout(() => out.classList.remove('is-out'), 450);   // reset below, invisibly (opacity is 0)
+      if (pinIcon) { pinIcon.classList.remove('pop'); void pinIcon.getBoundingClientRect(); pinIcon.classList.add('pop'); }
+    };
+    const start = () => { if (!timer && cities.length > 1) timer = setInterval(next, 2600); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    // Only run while the pin is on screen and the tab is visible.
+    let visible = false;
+    const sync = () => (visible && !document.hidden ? start() : stop());
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }, { threshold: 0.2 })
+      .observe($('.area-pin'));
+    document.addEventListener('visibilitychange', sync);
+  }
+
   /* ---------- Stop here when there is no motion to run ---------- */
   if (!animate) {
     html.classList.remove('js');
