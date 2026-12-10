@@ -83,27 +83,22 @@
     }, { threshold: 0.15 }).observe(hero);
   }
 
-  /* ---------- Service area pin: cycle through the cities ---------- */
-  const cityWrap = $('.pin-cities');
-  if (cityWrap) {
-    const cities = $$('.pin-city', cityWrap);
-    const pinIcon = $('.area-pin .i');
-    let current = 0, timer = null;
+  /* ---------- Service area: light up one city pill at a time ---------- */
+  const cityList = $('.cities');
+  if (cityList) {
+    const pills = $$('.city', cityList);
+    let lit = 0, timer = null, visible = false;
     const next = () => {
-      const out = cities[current];
-      current = (current + 1) % cities.length;
-      out.classList.remove('is-on'); out.classList.add('is-out');
-      cities[current].classList.add('is-on');
-      setTimeout(() => out.classList.remove('is-out'), 450);   // reset below, invisibly (opacity is 0)
-      if (pinIcon) { pinIcon.classList.remove('pop'); void pinIcon.getBoundingClientRect(); pinIcon.classList.add('pop'); }
+      pills[lit].classList.remove('is-lit');
+      lit = (lit + 1) % pills.length;
+      pills[lit].classList.add('is-lit');
     };
-    const start = () => { if (!timer && cities.length > 1) timer = setInterval(next, 2600); };
-    const stop = () => { clearInterval(timer); timer = null; };
-    // Only run while the pin is on screen and the tab is visible.
-    let visible = false;
-    const sync = () => (visible && !document.hidden ? start() : stop());
-    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }, { threshold: 0.2 })
-      .observe($('.area-pin'));
+    const sync = () => {
+      const run = visible && !document.hidden && pills.length > 1;
+      if (run && !timer) timer = setInterval(next, 1700);
+      if (!run && timer) { clearInterval(timer); timer = null; }
+    };
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }, { threshold: 0.3 }).observe(cityList);
     document.addEventListener('visibilitychange', sync);
   }
 
@@ -233,6 +228,14 @@
     });
   });
   setActive('home');
+
+  /* ---------- City pills pop in one by one ---------- */
+  if ($('.cities')) {
+    gsap.from('.cities .city', {
+      scale: .5, opacity: 0, y: 18, duration: .6, ease: 'back.out(1.9)', stagger: .12,
+      scrollTrigger: { trigger: '.cities', start: 'top 92%', once: true }
+    });
+  }
 
   /* ---------- Magnetic buttons ---------- */
   if (canHover) {

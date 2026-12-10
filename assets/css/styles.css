@@ -409,29 +409,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .area-img img { width: 100%; height: 100%; object-fit: cover; }
 .area-img-a { top: 0; left: 0; width: 66%; aspect-ratio: 4 / 4.4; border-radius: 999px 999px var(--radius) var(--radius); }
 .area-img-b { right: 0; bottom: 0; width: 62%; aspect-ratio: 4 / 3; border: 6px solid var(--forest); }
-.area-pin {
-  position: absolute; left: 4%; bottom: 8%;
-  display: inline-flex; align-items: center; gap: .6em;
-  padding: .75em 1.2em; border-radius: 999px;
-  background: var(--gold); color: var(--forest-deep); font-weight: 700;
-  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .55);
-}
 .area-media { padding-bottom: 8%; aspect-ratio: 1 / .92; min-height: 0; }
-/* Rotating city names inside the gold pin: all stacked in one grid cell so the pill keeps a steady width */
-.pin-cities { display: grid; overflow: hidden; line-height: 1.5; }
-.pin-city {
-  grid-area: 1 / 1; white-space: nowrap;
-  opacity: 0; transform: translateY(115%);
-  transition: transform .6s cubic-bezier(.34, 1.4, .64, 1), opacity .35s ease;
-}
-.pin-city.is-on { opacity: 1; transform: none; }
-.pin-city.is-out {
-  opacity: 0; transform: translateY(-115%);
-  transition: transform .4s cubic-bezier(.55, 0, 1, .45), opacity .3s ease;
-}
-.area-pin .i.pop { animation: pin-pop .6s cubic-bezier(.34, 1.56, .64, 1); }
-@keyframes pin-pop { 0% { transform: scale(.55) translateY(4px); } 100% { transform: none; } }
 
+/* City pills: separate small tags under the photos; one is lit at a time and the highlight travels along */
+.cities { margin-top: 2.6rem; display: flex; flex-wrap: wrap; gap: 12px 10px; }
+.city .tag {
+  display: inline-flex; align-items: center; gap: .55em;
+  padding: .6em 1.05em; border-radius: 999px;
+  border: 1px solid rgba(227, 201, 138, .45); background: rgba(201, 162, 75, .12);
+  color: var(--gold-soft); font-weight: 700; font-size: .95rem; line-height: 1.3; white-space: nowrap;
+  transition: background .4s ease, color .4s ease, border-color .4s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1), box-shadow .4s ease;
+}
+.city .tag .i { width: 1.05em; height: 1.05em; flex: none; }
+.city.is-lit .tag {
+  background: var(--gold); border-color: var(--gold); color: var(--forest-deep);
+  transform: translateY(-4px) scale(1.07);
+  box-shadow: 0 14px 26px -12px rgba(0, 0, 0, .6);
+}
+.city.is-lit .tag .i { animation: pin-pop .55s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes pin-pop { 0% { transform: scale(.5) translateY(4px); } 100% { transform: none; } }
 
 /* ---------- Contact ---------- */
 .contact { background: var(--cream); }
@@ -535,7 +531,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   .about-grid, .area-grid { grid-template-columns: 1fr; }
   .about-media { max-width: 480px; margin-inline: auto; width: 100%; }
-  .area-media { order: -1; max-width: 520px; width: 100%; margin-inline: auto; }
+  .area-side { order: -1; max-width: 520px; width: 100%; margin-inline: auto; }
   .contact-card { grid-template-columns: 1fr; }
   .contact-media { min-height: 300px; order: -1; }
   .contact-media::after { background: linear-gradient(0deg, var(--forest) 0%, transparent 40%); }
@@ -564,7 +560,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .slide.is-active img, .thumb.is-active .bar::after, .phone-ring { animation: none; }
   .thumb.is-active .bar::after { transform: scaleX(1); }
   .strip-track { animation: none; }
-  .pin-city, .pin-city.is-out { transform: none; transition: opacity .4s ease; }
-  .area-pin .i.pop { animation: none; }
+  .city .tag, .city.is-lit .tag { transform: none; transition: background .3s ease, color .3s ease; }
+  .city.is-lit .tag .i { animation: none; }
   .card, .btn, .card-media img { transition-duration: .01ms; }
 }

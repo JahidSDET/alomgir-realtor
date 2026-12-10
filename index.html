@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-colonial.webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3">
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -319,6 +319,7 @@
         <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
     </div>
+    <div class="area-side">
     <div class="area-media">
       <div class="area-img area-img-a img-reveal">
         <img src="assets/img/area-colonial.webp" alt="White colonial home with a flag, shaded by mature trees" loading="lazy" decoding="async">
@@ -326,18 +327,15 @@
       <div class="area-img area-img-b img-reveal">
         <img src="assets/img/ranch-cedar-detail.webp" alt="Covered porch and stone chimney of a cedar ranch home with blue hydrangeas" width="700" height="525" loading="lazy" decoding="async">
       </div>
-      <div class="area-pin" data-anim="scale">
-        <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
-        <span class="sr-only">Serving Warren, Sterling Heights, Macomb, Shelby, Hamtramck and Roseville, Michigan</span>
-        <span class="pin-cities" aria-hidden="true">
-          <span class="pin-city is-on">Warren, MI</span>
-          <span class="pin-city">Sterling Heights, MI</span>
-          <span class="pin-city">Macomb, MI</span>
-          <span class="pin-city">Shelby, MI</span>
-          <span class="pin-city">Hamtramck, MI</span>
-          <span class="pin-city">Roseville, MI</span>
-        </span>
-      </div>
+    </div>
+      <ul class="cities" aria-label="Cities I serve: Warren, Sterling Heights, Macomb, Shelby, Hamtramck and Roseville, Michigan">
+        <li class="city is-lit"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Warren, MI</span></li>
+        <li class="city"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Sterling Heights, MI</span></li>
+        <li class="city"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Macomb, MI</span></li>
+        <li class="city"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Shelby, MI</span></li>
+        <li class="city"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Hamtramck, MI</span></li>
+        <li class="city"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Roseville, MI</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -433,6 +431,6 @@
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=3"></script>
 </body>
 </html>
