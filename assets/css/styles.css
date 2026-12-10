@@ -148,7 +148,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .js .curtain { display: flex; animation: curtain-failsafe .01s 5s forwards; }
 @keyframes curtain-failsafe { to { visibility: hidden; } }
 .curtain-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; color: var(--white); }
-.curtain-mark { width: 64px; height: 64px; fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.curtain-mark { width: clamp(96px, 22vw, 132px); height: auto; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 6px rgba(201, 162, 75, .18), 0 24px 50px -16px rgba(0, 0, 0, .6); }
 .curtain-name { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: .02em; }
 
 /* ---------- Scroll progress ---------- */
@@ -174,8 +174,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
 .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--white); }
-.logo-mark { width: 42px; height: 42px; fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
-  transition: transform .6s var(--ease-out); }
+.logo-mark {
+  width: 66px; height: 66px; flex: none; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .55);
+  transition: transform .6s var(--ease-out), width var(--dur-base) var(--ease-out), height var(--dur-base) var(--ease-out);
+}
+.site-header.is-scrolled .logo-mark { width: 54px; height: 54px; }
 .logo:hover .logo-mark { transform: rotate(-6deg) scale(1.06); }
 .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
 .logo-name { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; letter-spacing: -.005em; }
@@ -518,7 +522,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .cards .card:last-child { flex-direction: column; }
   .cards .card:last-child .card-media { aspect-ratio: 4 / 3; }
   .logo-name { font-size: 1.02rem; }
-  .logo-mark { width: 36px; height: 36px; }
+  .logo-mark, .site-header.is-scrolled .logo-mark { width: 50px; height: 50px; }
   .logo-title { letter-spacing: .16em; font-size: .62rem; }
   .strip-group span { font-size: 1.1rem; }
   .btn-lg { width: 100%; }
